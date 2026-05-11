@@ -1,0 +1,131 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Session Agent</h1>
+        <span class="status" id="status">Idle</span>
+      </header>
+
+      <button id="toggleBtn" class="primary">Start agent</button>
+
+      <section id="liveBox" class="card hidden">
+        <h2>Recording</h2>
+        <div class="meta">
+          <div><span class="label">Tab:</span> <span id="tabTitle"></span></div>
+          <div><span class="label">URL:</span> <span id="tabUrl" class="mono"></span></div>
+          <div><span class="label">Events:</span> <span id="eventCount">0</span></div>
+          <div><span class="label">Started:</span> <span id="startedAt"></span></div>
+        </div>
+      </section>
+
+      <section id="summaryBox" class="card hidden">
+        <h2>Last session summary</h2>
+        <div id="summaryContent"></div>
+      </section>
+
+      <section id="authoringBox" class="card">
+        <h2>Demo authoring</h2>
+
+        <div id="recIdle" class="rec-state">
+          <input
+            type="text"
+            id="demoNameInput"
+            class="text-input"
+            placeholder="Demo name (e.g. Checkout flow)"
+            maxlength="80"
+          />
+          <button id="recordBtn" class="primary">Record demo</button>
+          <div id="recordError" class="error-text hidden"></div>
+        </div>
+
+        <div id="recActive" class="rec-state hidden">
+          <div class="meta">
+            <div><span class="label">Recording:</span> <span id="recName"></span></div>
+            <div><span class="label">Steps:</span> <span id="recStepCount">0</span></div>
+            <div><span class="label">Last:</span> <span id="recLastStep" class="mono">—</span></div>
+          </div>
+          <div class="rec-buttons">
+            <button id="stopBtn" class="primary">Stop</button>
+            <button id="cancelRecBtn" class="ghost">Cancel</button>
+          </div>
+        </div>
+
+        <div id="recReady" class="rec-state hidden">
+          <div class="meta">
+            <div><span class="status on">Ready to export</span></div>
+            <div><span class="label">Demo:</span> <span id="readyName"></span></div>
+            <div><span class="label">Steps:</span> <span id="readyStepCount">0</span></div>
+          </div>
+          <div class="intent-block">
+            <label class="label intent-label" for="readyIntent">
+              Intent <span class="muted">(generated, editable)</span>
+            </label>
+            <textarea
+              id="readyIntent"
+              class="text-input intent-area"
+              rows="5"
+              placeholder="Generating intent…"
+            ></textarea>
+            <div class="intent-meta">
+              <span class="label">Source:</span>
+              <span id="readyIntentSource" class="mono">—</span>
+              <button
+                id="regenerateIntentBtn"
+                class="ghost intent-regen"
+                title="Re-run the LLM to generate a fresh intent"
+              >Regenerate</button>
+            </div>
+          </div>
+          <div class="rec-buttons">
+            <button id="exportBtn" class="primary">Export JSON</button>
+            <button id="discardBtn" class="ghost danger">Discard</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="demoBox" class="card">
+        <h2>Guided demo</h2>
+
+        <div id="demoIdle" class="demo-state">
+          <div class="row">
+            <select id="demoSelect" class="text-input"></select>
+            <button id="importDemoBtn" class="ghost">Import…</button>
+          </div>
+          <div class="rec-buttons">
+            <button id="startDemoBtn" class="primary">Start demo</button>
+            <button id="deleteDemoBtn" class="ghost danger">Delete</button>
+          </div>
+          <input type="file" id="demoFileInput" accept=".json,application/json" hidden />
+          <div id="demoError" class="error-text hidden"></div>
+        </div>
+
+        <div id="demoActive" class="demo-state hidden">
+          <div class="meta">
+            <div><span class="label">Demo:</span> <span id="activeDemoName"></span></div>
+            <div><span class="label">Step:</span> <span id="activeStepLabel">—</span></div>
+            <div><span class="label">Title:</span> <span id="activeStepTitle"></span></div>
+          </div>
+          <div id="activeDemoIntentBlock" class="intent-readonly hidden">
+            <span class="label">Demo intent</span>
+            <div id="activeDemoIntent" class="intent-text"></div>
+          </div>
+          <div class="rec-buttons">
+            <button id="demoNextBtn" class="primary">Next</button>
+            <button id="demoSkipBtn" class="ghost">Skip</button>
+            <button id="demoStopBtn" class="ghost danger">Stop</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <a href="#" id="historyLink">View history &rarr;</a>
+      </footer>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

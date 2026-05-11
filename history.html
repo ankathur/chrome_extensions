@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Session Agent — History</title>
+    <link rel="stylesheet" href="history.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Session Agent &middot; History</h1>
+      <div class="actions">
+        <span id="count" class="count">0 sessions</span>
+        <button id="exportBtn" class="ghost">Export JSON</button>
+        <button id="clearBtn" class="ghost danger">Clear all</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="empty" class="empty hidden">
+        No sessions yet. Toggle the agent on a tab to record one.
+      </div>
+      <ul id="list" class="sessions"></ul>
+    </main>
+
+    <script src="history.js"></script>
+  </body>
+</html>

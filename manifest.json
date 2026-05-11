@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Session Agent",
+  "version": "0.1.0",
+  "description": "Records your browsing on a tab and summarizes the session when you stop the agent.",
+  "permissions": ["tabs", "storage", "webNavigation", "activeTab"],
+  "host_permissions": ["<all_urls>", "http://localhost/*", "http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Session Agent"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["demo-recorder-content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["demo-overlay.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

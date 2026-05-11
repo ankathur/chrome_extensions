@@ -1,0 +1,267 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: #1f2937;
+  background: #f3f4f6;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.topbar h1 {
+  margin: 0;
+  font-size: 16px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.count {
+  color: #6b7280;
+  font-size: 12px;
+  margin-right: 8px;
+}
+
+button.ghost {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #374151;
+}
+button.ghost:hover {
+  background: #f9fafb;
+}
+button.ghost.danger {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+button.ghost.danger:hover {
+  background: #fef2f2;
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #6b7280;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px dashed #e5e7eb;
+}
+.hidden {
+  display: none;
+}
+
+.sessions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.session {
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+.session > header {
+  padding: 14px 16px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.when {
+  font-weight: 600;
+}
+.sentiment {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #4b5563;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.sentiment.good {
+  background: #dcfce7;
+  color: #166534;
+}
+.sentiment.bad {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.sentiment.info {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.meta-pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f3f4f6;
+  color: #374151;
+}
+.summary {
+  line-height: 1.5;
+  margin: 6px 0;
+}
+.intent {
+  color: #4b5563;
+  font-size: 13px;
+  margin: 4px 0;
+}
+.label {
+  color: #6b7280;
+}
+.badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f3f4f6;
+  color: #374151;
+}
+.badge.warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+.badge.bad {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.muted {
+  color: #9ca3af;
+}
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+.break {
+  word-break: break-all;
+}
+
+.details {
+  display: none;
+  padding: 0 16px 16px;
+  border-top: 1px solid #f3f4f6;
+}
+.session.expanded .details {
+  display: block;
+  padding-top: 12px;
+}
+.details h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+  margin: 14px 0 6px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 16px;
+}
+.bullets {
+  margin: 0;
+  padding-left: 20px;
+}
+.bullets li {
+  margin: 2px 0;
+}
+table.dwell {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+table.dwell th,
+table.dwell td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid #f3f4f6;
+}
+table.dwell th {
+  color: #6b7280;
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.demo-progress-summary {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: #eff6ff;
+  border-left: 3px solid #2563eb;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #1e3a8a;
+}
+
+pre.json {
+  background: #f9fafb;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  margin: 0;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.events {
+  list-style: none;
+  padding: 8px 12px;
+  margin: 0;
+  background: #f9fafb;
+  border-radius: 6px;
+  max-height: 400px;
+  overflow: auto;
+  font-size: 12px;
+}
+.events li {
+  padding: 3px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+.events li:last-child {
+  border: 0;
+}
+.events .ts {
+  color: #9ca3af;
+  margin-right: 8px;
+  font-family: ui-monospace, monospace;
+}

@@ -1,0 +1,16 @@
+# Local Claude Code harness state
+.claude/
+
+# macOS
+.DS_Store
+
+# Editor / IDE state
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# Node (in case we add tooling later)
+node_modules/
